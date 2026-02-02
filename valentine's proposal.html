@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        #noBtn {
+            background-color: #808080;
+            color: white;
+            position: relative;
+        }
+        #message {
+            margin-top: 20px;
+            color: #d63384;
+            font-style: italic;
+        }
+        .hidden {
+            display: none;
+        }
+        img {
+            max-width: 250px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>❤️ SIMM ❤️</h1>
+        <h2>Will you be my Valentine? 💖</h2>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+        
+        <p id="message">"apke sath har pal ek haseen sapne jaisa feel hota hh..."</p>
+    </div>
+    <div id="success" class="hidden">
+        <h1>Yay! 🎉</h1>
+        <h2>I knew you'd say yes! ❤️</h2>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Zic3RhZ3V4Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5Z3R5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTfuxV6mK0DHO8/giphy.gif" alt="Love Celebration">
+        <p>Can't wait to celebrate with you!</p>
+    </div>
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const noTexts = [
+            "Wait... are you sure?",
+            "Really??",
+            "You're testing my patience 😜",
+            "No escape!",
+            "Still no? Really? 😂",
+            "Nice try!",
+            "You can't escape love 💖"
+        ];
+        let clickCount = 0;
+        function moveButton() {
+            // Randomly move the button around the screen
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Change the text based on our list
+            noBtn.innerText = noTexts[clickCount % noTexts.length];
+            clickCount++;
+        }
+        function celebrate() {
+            document.getElementById('mainContainer').classList.add('hidden');
+            document.getElementById('success').classList.remove('hidden');
+            
+            // This adds a little "confetti" feel by changing the background
+            document.body.style.backgroundColor = "#ffc2d1";
+        }
+    </script>
+</body>
+</html>
